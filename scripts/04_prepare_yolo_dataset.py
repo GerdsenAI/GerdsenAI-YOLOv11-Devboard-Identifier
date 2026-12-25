@@ -122,7 +122,7 @@ def prepare_dataset(input_dir: Path, output_dir: Path, config_path: Path,
 
         logger.info(f"  {class_name}: train={len(splits['train'])}, val={len(splits['val'])}, test={len(splits['test'])}")
 
-    # Create data.yaml. Omit `path` so Ultralytics 8.3+ uses this YAML's parent
+    # Create data.yaml. Omit `path:` so Ultralytics uses this YAML's parent
     # as the dataset root (portable; do not write machine-specific absolute paths).
     # Callers must pass an absolute YAML filename (see 05_train_model.py).
     data_yaml = {

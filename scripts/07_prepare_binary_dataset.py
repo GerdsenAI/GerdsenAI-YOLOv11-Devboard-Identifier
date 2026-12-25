@@ -137,7 +137,7 @@ def create_yolo_dataset():
         
         print(f"  {class_name}: train={len(splits['train'])}, val={len(splits['val'])}, test={len(splits['test'])}")
     
-    # Create data.yaml. Omit `path` so Ultralytics 8.3+ uses this YAML's parent
+    # Create data.yaml. Omit `path:` so Ultralytics uses this YAML's parent
     # as the dataset root (portable; do not write machine-specific absolute paths).
     # Callers must pass an absolute YAML filename (see 05_train_model.py).
     data_yaml = YOLO_DIR / "data.yaml"
@@ -153,6 +153,7 @@ def create_yolo_dataset():
         f.write("names:\n")
         f.write("  0: teensy_41\n")
         f.write("  1: not_teensy\n")
+
     
     print(f"\nCreated data.yaml at {data_yaml}")
 

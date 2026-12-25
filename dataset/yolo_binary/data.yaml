@@ -2,7 +2,7 @@
 # Requires ultralytics>=8.3.0: omitted `path` resolves to this YAML's parent.
 # Pass an absolute YAML filename (scripts/05_train_model.py already does
 # Path(...).resolve()) so Ultralytics does not look under DATASETS_DIR.
-# Do not commit machine-specific absolute paths.
+# Do not set `path: .` (process CWD) or a machine-absolute path.
 train: images/train
 val: images/val
 test: images/test

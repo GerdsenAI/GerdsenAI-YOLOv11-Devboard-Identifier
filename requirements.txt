@@ -1,15 +1,33 @@
 # Dev Board Identifier - Requirements
 # Install with: pip install -r requirements.txt
+#
+# Constraint policy: keep `>=` floors (not exact pins). torch / torchvision
+# are pulled in by ultralytics and must resolve to CPU vs CUDA vs Jetson
+# wheels for the local hardware; pinning them here would break installs.
+# Enable GitHub Dependabot for this repo to track new advisories.
 
 # Core ML/CV
-ultralytics>=8.3.0
-opencv-python>=4.8.0
-Pillow>=10.0.0
+# PYSEC-2024-154: ultralytics 8.3.41–8.3.46 PyPI wheels were compromised.
+# 8.3.47 is the OSV-patched minimum that still includes YOLOv11.
+# Some 2026 ZDI issues (CVE-2026-118613+) remain default-on in current
+# 8.4.x; set ULTRALYTICS_SAFE_LOAD=1 in training/inference environments
+# and do not load untrusted dataset YAML / .cache / Google Drive URLs.
+ultralytics>=8.3.47
+# GHSA-qr4w-53vh-m672: bundled libwebp (CVE-2023-4863) before 4.8.1.78.
+# ultralytics also excludes 4.13.0.90 (broken wheel). Do not floor at 5.x.
+opencv-python>=4.8.1.78,!=4.13.0.90
+# CVE-2023-50447 (10.2.0), CVE-2024-28219 (10.3.0). 2026 decoder RCEs
+# need Pillow 13.0.0 (Python >=3.11). Floor stays 10.3.0 so Jetson
+# JetPack 5/6 (Python 3.8/3.10) can still install; pip on 3.11+ gets 13.x.
+Pillow>=10.3.0
 numpy>=1.24.0
 
 # Data handling
+# PyYAML CVEs are all patched by 5.4; 6.0 already exceeds that floor.
 PyYAML>=6.0
-requests>=2.31.0
+# CVE-2024-35195 (2.32.0), CVE-2024-47081 .netrc leak (2.32.4).
+# CVE-2026-25645 (extract_zipped_paths, unused here) is 2.33.0 (Python 3.10+).
+requests>=2.32.4
 beautifulsoup4>=4.12.0
 
 # MQTT (optional - for Site Appliance integration)
