@@ -122,9 +122,9 @@ def prepare_dataset(input_dir: Path, output_dir: Path, config_path: Path,
 
         logger.info(f"  {class_name}: train={len(splits['train'])}, val={len(splits['val'])}, test={len(splits['test'])}")
 
-    # Create data.yaml
+    # Create data.yaml. Omit `path` so Ultralytics uses this YAML's parent
+    # as the dataset root (portable; do not write machine-specific absolute paths).
     data_yaml = {
-        'path': str(output_dir.absolute()),
         'train': 'images/train',
         'val': 'images/val',
         'test': 'images/test',
@@ -134,6 +134,8 @@ def prepare_dataset(input_dir: Path, output_dir: Path, config_path: Path,
 
     yaml_path = output_dir / 'data.yaml'
     with open(yaml_path, 'w') as f:
+        f.write('# Dataset root is the directory containing this file.\n')
+        f.write("# Ultralytics uses this YAML's parent when `path` is omitted.\n")
         yaml.dump(data_yaml, f, default_flow_style=False)
 
     logger.info(f"\nCreated data.yaml: {yaml_path}")
