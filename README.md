@@ -113,6 +113,28 @@ Edit `config/boards.yaml` to:
 - Adjust training parameters
 - Configure augmentation
 
+### Dataset YAML paths
+
+`dataset/yolo_binary/data.yaml` must not contain a machine-absolute `path:`
+(a host-specific home or volume path). Ultralytics resolves the dataset root as:
+
+1. an extracted archive directory, else
+2. the YAML `path:` key, else
+3. the directory that contains the YAML file
+
+If `path:` is a **relative** location that does not exist, Ultralytics then
+joins it to its settings `datasets_dir` (typically `~/datasets`), not the
+repo. `path: .` is the process working directory (`Path(".")` always exists),
+not “this YAML’s folder”.
+
+This repo **omits** `path:` so `train` / `val` / `test` stay relative to
+`dataset/yolo_binary/` regardless of clone location. Dataset prep scripts
+(`scripts/04_prepare_yolo_dataset.py`, `scripts/07_prepare_binary_dataset.py`)
+write the same portable form.
+
+Ultralytics `labels/*.cache` files are local pickle caches and are gitignored
+(`*.cache`); they are regenerated on train/val.
+
 ## Site Appliance Integration
 
 The detector publishes to MQTT topic `devboard/detection`:

@@ -1,4 +1,15 @@
-path: /home/gerdsenai/Documents/GerdsenAI-YOLOv11-Devboard-Identifier/dataset/yolo_binary
+# Dataset root is this YAML's directory (dataset/yolo_binary).
+#
+# Ultralytics `check_det_dataset()` (ultralytics/data/utils.py) resolves:
+#   path = extract_dir OR yaml["path"] OR parent directory of this file
+# Then, if that path is relative AND does not exist, it is joined to the
+# Ultralytics settings `datasets_dir` (typically ~/datasets) — not the repo.
+#
+# Do not set `path: .` — Path(".") exists as the process CWD, so train/val
+# would follow the caller's working directory, not this file.
+# Do not set a machine-absolute path — it breaks clones.
+# Omitting `path` is the portable choice when this YAML sits next to
+# images/ and labels/. train/val/test below are relative to that root.
 train: images/train
 val: images/val
 test: images/test

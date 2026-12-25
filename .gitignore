@@ -31,6 +31,9 @@ dataset/augmented/
 dataset/yolo/images/
 dataset/yolo/labels/
 
+# Ultralytics label caches (pickle; embed local absolute paths)
+*.cache
+
 # Model outputs (large)
 runs/
 models/*.pt
