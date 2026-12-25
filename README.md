@@ -166,7 +166,9 @@ Or press `R` during live inference to toggle recording.
 
 ## License
 
-MIT License - See LICENSE file.
+This project is released under the [MIT License](LICENSE).
+
+Third-party datasets, pretrained models, and dependencies keep their original licenses. [Ultralytics YOLO](https://github.com/ultralytics/ultralytics) is licensed separately (AGPL-3.0). Manufacturer product images remain under their respective terms.
 
 ## Credits
 
