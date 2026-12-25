@@ -137,14 +137,14 @@ def create_yolo_dataset():
         
         print(f"  {class_name}: train={len(splits['train'])}, val={len(splits['val'])}, test={len(splits['test'])}")
     
-    # Create data.yaml. Omit `path:` so Ultralytics uses this file's parent
-    # (YOLO_DIR) instead of a machine-absolute path. See dataset/yolo_binary/data.yaml.
+    # Create data.yaml. Omit `path:` so Ultralytics uses this YAML's parent
+    # as the dataset root (portable; do not write machine-specific absolute paths).
+    # Callers must pass an absolute YAML filename (see 05_train_model.py).
     data_yaml = YOLO_DIR / "data.yaml"
     with open(data_yaml, 'w') as f:
-        f.write(
-            "# Dataset root is this YAML's directory. Omit path: so Ultralytics\n"
-            "# resolves train/val/test against this file, not CWD or datasets_dir.\n"
-        )
+        f.write("# Dataset root is the directory containing this file.\n")
+        f.write("# Requires ultralytics>=8.3.0: omitted path uses this YAML parent.\n")
+        f.write("# Pass an absolute YAML filename so Ultralytics does not use DATASETS_DIR.\n")
         f.write("train: images/train\n")
         f.write("val: images/val\n")
         f.write("test: images/test\n")

@@ -128,9 +128,11 @@ repo. `path: .` is the process working directory (`Path(".")` always exists),
 not “this YAML’s folder”.
 
 This repo **omits** `path:` so `train` / `val` / `test` stay relative to
-`dataset/yolo_binary/` regardless of clone location. Dataset prep scripts
-(`scripts/04_prepare_yolo_dataset.py`, `scripts/07_prepare_binary_dataset.py`)
-write the same portable form.
+`dataset/yolo_binary/` regardless of clone location. Callers must pass an
+absolute YAML filename (`scripts/05_train_model.py` already does
+`Path(...).resolve()`) so Ultralytics does not look under `DATASETS_DIR`.
+Dataset prep scripts (`scripts/04_prepare_yolo_dataset.py`,
+`scripts/07_prepare_binary_dataset.py`) write the same portable form.
 
 Ultralytics `labels/*.cache` files are local pickle caches and are gitignored
 (`*.cache`); they are regenerated on train/val.
@@ -188,7 +190,9 @@ Or press `R` during live inference to toggle recording.
 
 ## License
 
-MIT License - See LICENSE file.
+This project is released under the [MIT License](LICENSE).
+
+Third-party datasets, pretrained models, and dependencies keep their original licenses. [Ultralytics YOLO](https://github.com/ultralytics/ultralytics) is licensed separately (AGPL-3.0). Manufacturer product images remain under their respective terms.
 
 ## Credits
 
