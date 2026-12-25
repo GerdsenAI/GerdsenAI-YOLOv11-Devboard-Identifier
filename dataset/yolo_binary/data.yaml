@@ -1,4 +1,8 @@
-path: /home/gerdsenai/Documents/GerdsenAI-YOLOv11-Devboard-Identifier/dataset/yolo_binary
+# Dataset root is the directory containing this file.
+# Requires ultralytics>=8.3.0: omitted `path` resolves to this YAML's parent.
+# Pass an absolute YAML filename (scripts/05_train_model.py already does
+# Path(...).resolve()) so Ultralytics does not look under DATASETS_DIR.
+# Do not commit machine-specific absolute paths.
 train: images/train
 val: images/val
 test: images/test
