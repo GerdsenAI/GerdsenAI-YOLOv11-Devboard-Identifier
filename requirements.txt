@@ -2,7 +2,7 @@
 # Install with: pip install -r requirements.txt
 
 # Core ML/CV
-ultralytics>=8.0.0
+ultralytics>=8.3.0
 opencv-python>=4.8.0
 Pillow>=10.0.0
 numpy>=1.24.0
